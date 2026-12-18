@@ -83,3 +83,8 @@ def plot_data():
     path = os.path.join("plots", f"{file_stem}.png")
     fig.savefig(path, dpi=150)
     print(f"Saved {path}")
+
+# Only run the functions when the file is run directly
+if __name__ == "__main__":
+    get_data()
+    plot_data()
