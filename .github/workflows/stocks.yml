@@ -1,0 +1,26 @@
+name: Stocks
+
+on:
+  # Run every Wednesday at 08:00 UTC
+  schedule:
+    - cron: "0 8 * * WED"
+  # Enable start by hand for testing
+  workflow_dispatch:
+
+jobs:
+  stocks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14.7"
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Run stocks.py
+        run: python stocks.py
