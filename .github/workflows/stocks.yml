@@ -24,3 +24,12 @@ jobs:
 
       - name: Run stocks.py
         run: python stocks.py
+
+      - name: Upload the data and plots
+        uses: actions/upload-artifact@v7
+        with:
+          name: stocks-output
+          path: |
+            data/
+            plots/
+          if-no-files-found: error
