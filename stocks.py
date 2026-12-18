@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 # Stock market data from Yahoo Finance
 import yfinance as yf
 
